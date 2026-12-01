@@ -78,7 +78,7 @@ RedirectMatch Permanent ^/docs/api-(.*) /docs/$1
 # charts on ghcr.io, so no chart tarballs are hosted here. It is updated with
 # hack/release/upload/update_helm_index.sh from the solr-operator repository.
 # Keep its cache lifetime short, so a new release is visible soon after the site is published.
-<If "%{REQUEST_URI} =~ m#^/charts/index\.yaml(\.asc|\.sha512)?$#">
+<If "%{REQUEST_URI} == '/charts/index.yaml'">
   Header set Cache-Control "max-age=300, must-revalidate"
 </If>
 # Older indexes used relative chart urls, which resolve to /charts/<chart>-<version>.tgz.
