@@ -38,7 +38,7 @@ jobs:
           ref: ${{ github.ref == 'refs/heads/production' && 'production' || 'main' }}
 
       - name: Build Pelican Site
-        uses: apache/infrastructure-actions/pelican@bd72894b857767d42834c186c90767d5c86624bb  # main 2025-04-13
+        uses: apache/infrastructure-actions/pelican@5cff1b6c10dbfe2f24d4d0fee05f4766def95ea4  # main 2025-04-13
         with:
           destination: ${{ github.ref == 'refs/heads/production' && 'asf-site' || 'asf-staging' }}
           gfm: 'false'
