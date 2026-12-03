@@ -167,6 +167,16 @@
 <li><strong>Solr Operator</strong> - A management layer that runs independently in Kubernetes. Only deploy 1 per Kubernetes cluster or namespace.</li>
 <li><strong>Solr</strong> - A SolrCloud cluster. In order to deploy this Helm chart successfully, you must first install the Solr Operator and Solr CRDs. Follow the instructions on the ArtifactHub page below.</li>
 </ul>
+<p>The charts are published as OCI artifacts to <code>oci://ghcr.io/apache/solr-operator/helm</code>.
+They can be installed through the Helm repository, which requires Helm 3.8 or later:</p>
+<div class="codehilite"><pre><span></span><code>helm<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span>apache-solr<span class="w"> </span>https://solr.apache.org/charts
+helm<span class="w"> </span>install<span class="w"> </span>solr-operator<span class="w"> </span>apache-solr/solr-operator
+</code></pre></div>
+
+<p>Or directly from the OCI registry, without adding a repository:</p>
+<div class="codehilite"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>solr-operator<span class="w"> </span>oci://ghcr.io/apache/solr-operator/helm/solr-operator
+</code></pre></div>
+
 <div style="display:flex; justify-content: space-evenly; flex-wrap: wrap">
   <div class="artifacthub-widget" data-url="https://artifacthub.io/packages/helm/apache-solr/solr-operator" data-theme="light" data-header="false" data-responsive="true" style="flex-basis:0"></div><script async src="https://artifacthub.io/artifacthub-widget.js"></script>
   <div class="artifacthub-widget" data-url="https://artifacthub.io/packages/helm/apache-solr/solr" data-theme="light" data-header="false" data-responsive="true" style="flex-basis:0"></div><script async src="https://artifacthub.io/artifacthub-widget.js"></script>
