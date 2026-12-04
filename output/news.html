@@ -148,6 +148,46 @@
   <h1 id="solr-news">Solr<sup>™</sup> Announcements<a class="headerlink" href="#solr-news" title="Permanent link">¶</a></h1>
   <p>You may also read these news as ATOM feeds: <a href="/feeds/solr/news.atom.xml">Announcements</a>, <a href="/feeds/solr/security.atom.xml">Security Announcements</a>..</p>
 
+  <h2 id="cve-2026-48963-rule-based-authorization-read-permission-gives-unexpected-access">5 December 2026, CVE-2026-48963: Rule-Based Authorization 'READ' permission gives unexpected access
+    <a class="headerlink" href="#cve-2026-48963-rule-based-authorization-read-permission-gives-unexpected-access" title="Permanent link">¶</a>
+  </h2>
+  <p><strong>Severity</strong>
+important</p>
+<p><strong>Versions Affected</strong></p>
+<ul>
+<li>Apache Solr 6.0.0 through 9.10.1</li>
+<li>Apache Solr 10.0.0</li>
+</ul>
+<p><strong>Description</strong></p>
+<p>Solr's RuleBasedAuthorizationPlugin associates the wrong permission with several endpoints in versions 6.0.0 through 9.10.1 (as well as 10.0.0). Because of this mis-association, in two specific cases "read"-permissioned users were able to access endpoints that performed write operations and should've been governed by other "higher" permissions.</p>
+<p>Deployments may be impacted by this vulnerability if and only if:</p>
+<ul>
+<li>They use Solr's RuleBasedAuthorizationPlugin.</li>
+<li>The configured permission list relies on the "read" predefined permission.</li>
+<li>Roles exist with the "read" permission but without other higher permissions like "update" or "collection-admin-edit".</li>
+</ul>
+<p><strong>Mitigation</strong></p>
+<p>Users are recommended to upgrade to Apache Solr 9.11.0, 10.1.0 or a newer release, which contain fixes for this issue.</p>
+<p>Though it may not be feasible in many setups, mitigation is also possible without upgrading by reworking the permission list to guard "read" access more selectively, giving it only to a fully-trusted set of users.</p>
+<p><strong>Credit</strong></p>
+<ul>
+<li>Wuhh (finder)</li>
+<li>udolemi (S2W) (finder)</li>
+<li>Andrew Rukin (Arenadata) (finder)</li>
+<li>Fabian Fleischer (finder)</li>
+<li>MopMonk-AI (finder)</li>
+<li>n0mi1k Security (finder)</li>
+<li>unayaha (finder)</li>
+<li>Oluwaseun Esther Folorunsho (finder)</li>
+<li>Charles Vosburgh (finder)</li>
+<li>George Chen (finder)</li>
+</ul>
+<p><strong>References</strong></p>
+<ul>
+<li>JIRA - <a href="https://issues.apache.org/jira/browse/SOLR-18225">SOLR-18225</a>, <a href="https://issues.apache.org/jira/browse/SOLR-18228">SOLR-18228</a></li>
+<li>CVE - <a href="https://www.cve.org/CVERecord?id=CVE-2026-48963">CVE-2026-48963</a></li>
+<li>Announcement - <a href="https://lists.apache.org/thread/q899sfm3ox0komg8ksjzz71r6f8dmc49">users@solr.apache.org</a></li>
+</ul>
   <h2 id="cve-2026-86312-ping-health-check-endpoint-could-trigger-unintended-functionality">23 November 2026, CVE-2026-86312: Ping health-check endpoint could trigger unintended functionality
     <a class="headerlink" href="#cve-2026-86312-ping-health-check-endpoint-could-trigger-unintended-functionality" title="Permanent link">¶</a>
   </h2>
