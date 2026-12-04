@@ -147,6 +147,47 @@
   <h1 id="solr-security-news">Solr<sup>™</sup> Security News<a class="headerlink" href="#solr-security-news" title="Permanent link">¶</a></h1>
   <p>Full history of Apache Solr security advisories. Subscribe to the <a href="/feeds/solr/security.atom.xml">security ATOM feed</a> to be notified of new advisories.</p>
 
+  <h2 id="cve-2026-48963-rule-based-authorization-read-permission-gives-unexpected-access">2026-12-05, CVE-2026-48963: Rule-Based Authorization 'READ' permission gives unexpected access
+    <a class="headerlink" href="#cve-2026-48963-rule-based-authorization-read-permission-gives-unexpected-access" title="Permanent link">¶</a>
+  </h2>
+  <p><strong>Severity</strong>
+important</p>
+<p><strong>Versions Affected</strong></p>
+<ul>
+<li>Apache Solr 6.0.0 through 9.10.1</li>
+<li>Apache Solr 10.0.0</li>
+</ul>
+<p><strong>Description</strong></p>
+<p>Solr's RuleBasedAuthorizationPlugin associates the wrong permission with several endpoints in versions 6.0.0 through 9.10.1 (as well as 10.0.0). Because of this mis-association, in two specific cases "read"-permissioned users were able to access endpoints that performed write operations and should've been governed by other "higher" permissions.</p>
+<p>Deployments may be impacted by this vulnerability if and only if:</p>
+<ul>
+<li>They use Solr's RuleBasedAuthorizationPlugin.</li>
+<li>The configured permission list relies on the "read" predefined permission.</li>
+<li>Roles exist with the "read" permission but without other higher permissions like "update" or "collection-admin-edit".</li>
+</ul>
+<p><strong>Mitigation</strong></p>
+<p>Users are recommended to upgrade to Apache Solr 9.11.0, 10.1.0 or a newer release, which contain fixes for this issue.</p>
+<p>Though it may not be feasible in many setups, mitigation is also possible without upgrading by reworking the permission list to guard "read" access more selectively, giving it only to a fully-trusted set of users.</p>
+<p><strong>Credit</strong></p>
+<ul>
+<li>Wuhh (finder)</li>
+<li>udolemi (S2W) (finder)</li>
+<li>Andrew Rukin (Arenadata) (finder)</li>
+<li>Fabian Fleischer (finder)</li>
+<li>MopMonk-AI (finder)</li>
+<li>n0mi1k Security (finder)</li>
+<li>unayaha (finder)</li>
+<li>Oluwaseun Esther Folorunsho (finder)</li>
+<li>Charles Vosburgh (finder)</li>
+<li>George Chen (finder)</li>
+</ul>
+<p><strong>References</strong></p>
+<ul>
+<li>JIRA - <a href="https://issues.apache.org/jira/browse/SOLR-18225">SOLR-18225</a>, <a href="https://issues.apache.org/jira/browse/SOLR-18228">SOLR-18228</a></li>
+<li>CVE - <a href="https://www.cve.org/CVERecord?id=CVE-2026-48963">CVE-2026-48963</a></li>
+<li>Announcement - <a href="https://lists.apache.org/thread/q899sfm3ox0komg8ksjzz71r6f8dmc49">users@solr.apache.org</a></li>
+</ul>
+  <hr/>
   <h2 id="cve-2026-86312-ping-health-check-endpoint-could-trigger-unintended-functionality">2026-11-23, CVE-2026-86312: Ping health-check endpoint could trigger unintended functionality
     <a class="headerlink" href="#cve-2026-86312-ping-health-check-endpoint-could-trigger-unintended-functionality" title="Permanent link">¶</a>
   </h2>
@@ -665,29 +706,6 @@ We've looked at the root cause and audited the code paths that lead to the vulne
 See <a href="https://lists.apache.org/thread/kgh63sncrsm2bls884pg87mnt8vqztmz">https://lists.apache.org/thread/kgh63sncrsm2bls884pg87mnt8vqztmz</a> for discussion.</p>
 <p><strong>References:</strong>
 <a href="https://logging.apache.org/log4j/2.x/security.html">https://logging.apache.org/log4j/2.x/security.html</a></p>
-  <hr/>
-  <h2 id="cve-2021-27905-ssrf-vulnerability-with-the-replication-handler">2021-04-12, CVE-2021-27905: SSRF vulnerability with the Replication handler
-    <a class="headerlink" href="#cve-2021-27905-ssrf-vulnerability-with-the-replication-handler" title="Permanent link">¶</a>
-  </h2>
-  <p><strong>Severity:</strong>
-High</p>
-<p><strong>Versions Affected:</strong>
-7.0.0 to 7.7.3
-8.0.0 to 8.8.1</p>
-<p><strong>Description:</strong>
-The ReplicationHandler (normally registered at "/replication" under a Solr core) has a "masterUrl" (also "leaderUrl" alias) parameter that is used to designate another ReplicationHandler on another Solr core to replicate index data into the local core.
-To prevent a SSRF vulnerability, Solr ought to check these parameters against a similar configuration it uses for the "shards" parameter.  Prior to this bug getting fixed, it did not.</p>
-<p><strong>Mitigation:</strong>
-Any of the following are enough to prevent this vulnerability:</p>
-<ul>
-<li>Upgrade to <code>Solr 8.8.2</code> or greater.</li>
-<li>If upgrading is not an option, consider applying the patch in <a href="https://issues.apache.org/jira/browse/SOLR-15217">SOLR-15217</a></li>
-<li>Ensure that any access to the replication handler is purely internal to Solr.  Typically, it's only accessed externally for diagnostic/informational purposes.</li>
-</ul>
-<p><strong>Credit:</strong>
-Reported by Caolinhong(Skay) from QI-ANXIN Cert (QI-ANXIN Technology Group Inc.)</p>
-<p><strong>References:</strong>
-<a href="https://issues.apache.org/jira/browse/SOLR-15217">SOLR-15217</a>: CVE-2021-27905: SSRF vulnerability with the Replication handler</p>
   <hr/>
 
   <div class="pagination">
