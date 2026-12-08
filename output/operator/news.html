@@ -132,6 +132,49 @@
   <h1 id="solr-operator-news">Solr Operator<sup>™</sup> News<a class="headerlink" href="#solr-operator-news" title="Permanent link">¶</a></h1>
   <p>You may also read these news as an <a href="/feeds/solr/operator/news.atom.xml">ATOM feed</a>.</p>
 
+  <h2 id="apache-solr-operatortm-v0100-available">7 December 2026, Apache Solr Operator™ v0.10.0 available
+    <a class="headerlink" href="#apache-solr-operatortm-v0100-available" title="Permanent link">¶</a>
+  </h2>
+  <p>The Apache Solr PMC is pleased to announce the release of the Apache Solr Operator v0.10.0.</p>
+<p>The Apache Solr Operator is a safe and easy way of managing a Solr ecosystem in Kubernetes.</p>
+<p>This release contains numerous bug fixes, optimizations, and improvements, some of which are highlighted below. The release is available for immediate download at:</p>
+<p><a href="https://solr.apache.org/operator/artifacts.html">https://solr.apache.org/operator/artifacts.html</a></p>
+<h3 id="solr-operator-v0100-release-highlights">Solr Operator v0.10.0 Release Highlights:<a class="headerlink" href="#solr-operator-v0100-release-highlights" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Solr 10 support. See the upgrade notes before upgrading a SolrCloud to Solr 10. A SolrPrometheusExporter using Solr 10 is no longer reconciled, because Solr 10 removed the exporter (#827).</li>
+<li>The default Solr version is now 9.11.0, up from 8.11. Existing clusters keep their current version (#807, #869).</li>
+<li>Helm charts are published as OCI artifacts at <code>oci://ghcr.io/apache/solr-operator/helm</code>. <code>https://solr.apache.org/charts</code> keeps working for Helm 3.8+ (#814, #900).</li>
+<li>Persistent data PVCs can be expanded. This needs new RBAC permissions (#712).</li>
+<li>The operator emits Kubernetes events for Solr resources (#836).</li>
+</ul>
+<p><strong>Upgrade notes / breaking changes</strong></p>
+<ul>
+<li>The <code>solr</code> docker image tag must start with the Solr version. Tags like <code>latest</code> are no longer reconciled (#827).</li>
+<li>Logging defaults to <code>json</code> format at <code>info</code> level (#779).</li>
+<li><code>solr.xml</code> is mounted via a <code>subPath</code>. The <code>cp-solr-xml</code> initContainer is gone; it is now <code>volume-prep</code>, used only for volume backup repositories (#161).</li>
+<li>The Kubernetes libraries were upgraded to 1.37, controller-runtime to 0.25 and Go to 1.27. The CRDs gain new optional pod fields (#823, #838, #865, #908).</li>
+</ul>
+<p><strong>Security</strong></p>
+<ul>
+<li>Fixed command injection via <code>SolrBackup.spec.location</code> (#844).</li>
+<li>Upgraded Go dependencies, fixing ten reachable vulnerabilities (#838, #865).</li>
+</ul>
+<p><strong>Other additions and fixes</strong></p>
+<ul>
+<li><code>podOptions.envFrom</code> (#877) and <code>enableServiceLinks</code> (#790).</li>
+<li><code>availability_zone</code> and <code>spread_domain</code> system properties on Solr pods (#892).</li>
+<li>initContainer <code>securityContext</code> (#796) and operator pod <code>securityContext</code> (#818).</li>
+<li><code>global.imagePullSecrets</code> (#832).</li>
+<li>Backups that get stuck or that Solr has lost track of now recover (#907, #910).</li>
+<li>Failed cluster operations are always retried (#876).</li>
+<li>A SolrCloud can be deleted when its <code>providedConfigMap</code> is already gone (#888).</li>
+<li>Cross-namespace SolrPrometheusExporters are reconciled correctly (#879).</li>
+</ul>
+<p>A summary of important changes is published in the documentation at:</p>
+<p><a href="https://solr.apache.org/guide/operator/latest/upgrade-notes/upgrade-notes.html">https://solr.apache.org/guide/operator/latest/upgrade-notes/upgrade-notes.html</a></p>
+<p>For the most exhaustive list, see the change log on ArtifactHub or view the git history in the solr-operator repo.</p>
+<p><a href="https://artifacthub.io/packages/helm/apache-solr/solr-operator?modal=changelog">https://artifacthub.io/packages/helm/apache-solr/solr-operator?modal=changelog</a></p>
+<p><a href="https://github.com/apache/solr-operator/releases/tag/v0.10.0">https://github.com/apache/solr-operator/releases/tag/v0.10.0</a></p>
   <h2 id="apache-solr-operatortm-v091-available">25 March 2025, Apache Solr Operator™ v0.9.1 available
     <a class="headerlink" href="#apache-solr-operatortm-v091-available" title="Permanent link">¶</a>
   </h2>
