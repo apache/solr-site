@@ -16,7 +16,7 @@ SOLR_PREVIOUS_MAJOR_RELEASE = '9.11.0'
 
 SOLR_OPERATOR_LATEST_RELEASE = 'v0.10.0'
 SOLR_OPERATOR_LATEST_RELEASE_DATE = datetime(2026, 12, 7)
-SOLR_OPERATOR_PREVIOUS_MAJOR_RELEASE = 'v0.8.1'
+SOLR_OPERATOR_PREVIOUS_MAJOR_RELEASE = 'v0.9.1'
 
 # This string will be appended to all unversioned css and js resources to prevent caching surprises on edits.
 # The theme's htaccess file also sets a cache-control header with longer lifetime, if the v=XXXX query string is added.
