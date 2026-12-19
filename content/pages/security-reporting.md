@@ -259,9 +259,9 @@ Once a report passes initial triage, the PMC follows these steps:
 1. Create a **private JIRA issue** with the appropriate security level (not publicly visible)
 2. Send the **acknowledgment email** to the reporter (Response A above)
 3. PMC coordinates the investigation through private channels
-4. When a fix is ready, request a **CVE ID from the ASF Security Team**, via the CVE portal
+4. When a fix is ready, decide whether the issue warrants a CVE. If so, request a **CVE ID from the ASF Security Team**, via the CVE portal
 5. **Notify the reporter** of the chosen fix and planned disclosure date
-6. **Publish the fix release**, then publish the CVE record
-7. The ASF Security Team announces the advisory on **oss-security@lists.openwall.com**
-8. Close the JIRA issue. 
-9. Add a **security-news** post <em>for a non-CVE advisory</em>; CVEs appear on [security.apache.org](https://security.apache.org/projects/solr/) automatically
+6. **Publish the fix release**, then (for a CVE) publish the CVE record
+7. For a CVE, the ASF Security Team announces the advisory on **oss-security@lists.openwall.com**
+8. Close the JIRA issue
+9. CVEs appear on [security.apache.org](https://security.apache.org/projects/solr/) automatically. For a **non-CVE advisory**, instead add a **security-news** post
