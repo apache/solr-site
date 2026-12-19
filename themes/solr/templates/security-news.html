@@ -9,7 +9,10 @@
 {% block content_inner %}
 <div class="small-12 columns">
   <h1 id="solr-security-news">Solr<sup>™</sup> Security News<a class="headerlink" href="#solr-security-news" title="Permanent link">¶</a></h1>
-  <p>Full history of Apache Solr security advisories. Subscribe to the <a href="/feeds/solr/security.atom.xml">security ATOM feed</a> to be notified of new advisories.</p>
+  <p>Apache Solr security advisories. <b>CVEs published after 2026-12-18 are listed only on
+  <a href="https://security.apache.org/projects/solr/">security.apache.org</a></b>;
+  this page keeps earlier CVE advisories and announces advisories that are not CVEs.
+  The <a href="/feeds/solr/security.atom.xml">security ATOM feed</a> follows this page only.</p>
 
   {% for article in posts %}
   <h2 id="{{ article.slug }}">{{ article.date | strftime("%Y-%m-%d") }}, {{ article.title }}
