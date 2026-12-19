@@ -12,30 +12,10 @@
   <h1 id="solr-security">Solr<sup>™</sup> Security<a class="headerlink" href="#solr-security" title="Permanent link">¶</a></h1>
   {{page.content}}
 
-  <h2 id="recent-security-advisories">Recent Security Advisories for Apache Solr
-    <a class="headerlink" href="#recent-security-advisories" title="Permanent link">¶</a>
-  </h2>
-  <p>The five most recent security advisories.</p>
-
-  <table>
-    <tr>
-      <th width="130">CVE#</th>
-      <th width="95">Date</th>
-      <th>Announcement</th>
-    </tr>
-    {% for article in (articles | selectattr("category.name", "eq", "solr/security")|list)[:5] %}
-    <tr>
-      <td>{% if article.cve %}<a href="https://nvd.nist.gov/vuln/detail/{{ article.cve }}">{{ article.cve }}</a>{% endif %}</td>
-      <td>{{ article.date | strftime("%Y-%m-%d") }}</td>
-      <td><a href="{{ SITEURL }}/security-news.html#{{ article.slug }}">{{ article.title | regex_replace('^CVE.*?: ', '') }}</a></td>
-    </tr>
-    {% endfor %}
-  </table>
-  <p><a href="{{ SITEURL }}/security-news.html">See full security news history →</a></p>
-
   <h2 id="more-information">More Information <a class="headerlink" href="#more-information" title="Permanent link">¶</a></h2>
   <ul>
-    <li><a href="{{ SITEURL }}/security-news.html">Full security news history</a> — all past CVE advisories</li>
+    <li><a href="https://security.apache.org/projects/solr/">Solr CVEs on security.apache.org</a> — the authoritative list of Solr CVEs</li>
+    <li><a href="{{ SITEURL }}/security-news.html">Security news</a> — earlier CVE advisories and non-CVE advisories</li>
     <li><a href="{{ SITEURL }}/security-dependency-cves.html">Dependency CVE status and VEX download</a> — non-exploitable CVEs in dependencies</li>
     <li><a href="{{ SITEURL }}/security-reporting.html">Vulnerability reporting procedure</a> — submission rules, workflow, and PMC email templates</li>
     <li><a href="https://www.apache.org/security/">ASF security resources</a> — Apache-wide security guidance</li>

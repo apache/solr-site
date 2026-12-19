@@ -3,6 +3,12 @@ URL: security.html
 save_as: security.html
 template: security
 
+## Known Vulnerabilities (CVEs)
+
+The authoritative list of Solr CVEs is the ASF's
+[Solr vulnerabilities page](https://security.apache.org/projects/solr/).
+Our [security news](security-news.html) page keeps earlier CVE advisories and announces advisories that are not CVEs.
+
 ## Report a New Vulnerability
 
 The Solr PMC greatly appreciates responsible disclosure of new security vulnerabilities found in Solr itself
