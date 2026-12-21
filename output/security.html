@@ -45,7 +45,7 @@
      <meta property="og:type" content="website" />
      <meta property="og:url" content="https://solr.apache.org/security.html"/>
      <meta property="og:title" content="Solr™ Security"/>
-     <meta property="og:description" content="Report a New Vulnerability¶ The Solr PMC greatly appreciates responsible disclosure of new security vulnerabilities found in Solr..."/>
+     <meta property="og:description" content="Known Vulnerabilities (CVEs)¶ The authoritative list of Solr CVEs is the ASF's Solr vulnerabilities page. Our security news page..."/>
      <meta property="og:image" content="https://solr.apache.org/theme/images/solr_og_image.png?v=501cdb3d"/>
      <meta property="og:image:secure_url" content="https://solr.apache.org/theme/solr/solr_og_image.png?v=501cdb3d"/>
 
@@ -144,7 +144,11 @@
   <div class="row">
 <div class="small-12 columns">
   <h1 id="solr-security">Solr<sup>™</sup> Security<a class="headerlink" href="#solr-security" title="Permanent link">¶</a></h1>
-  <h2 id="report-a-new-vulnerability">Report a New Vulnerability<a class="headerlink" href="#report-a-new-vulnerability" title="Permanent link">&para;</a></h2>
+  <h2 id="known-vulnerabilities-cves">Known Vulnerabilities (CVEs)<a class="headerlink" href="#known-vulnerabilities-cves" title="Permanent link">&para;</a></h2>
+<p>The authoritative list of Solr CVEs is the ASF's
+<a href="https://security.apache.org/projects/solr/">Solr vulnerabilities page</a>.
+Our <a href="security-news.html">security news</a> page keeps earlier CVE advisories and announces advisories that are not CVEs.</p>
+<h2 id="report-a-new-vulnerability">Report a New Vulnerability<a class="headerlink" href="#report-a-new-vulnerability" title="Permanent link">&para;</a></h2>
 <p>The Solr PMC greatly appreciates responsible disclosure of new security vulnerabilities found in Solr itself
 or demonstrating exploitation via a dependency.
 <strong>It is important not to publish a previously unknown exploit</strong>, or exploit demonstration code, on public
@@ -179,48 +183,10 @@ output, or references multiple dependencies at the same time is likely to be ign
 The large number of reports about already-known issues is a serious drag on our volunteer time —
 <strong>please search Jira</strong> before opening a new issue.</p>
 
-  <h2 id="recent-security-advisories">Recent Security Advisories for Apache Solr
-    <a class="headerlink" href="#recent-security-advisories" title="Permanent link">¶</a>
-  </h2>
-  <p>The five most recent security advisories.</p>
-
-  <table>
-    <tr>
-      <th width="130">CVE#</th>
-      <th width="95">Date</th>
-      <th>Announcement</th>
-    </tr>
-    <tr>
-      <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-48963">CVE-2026-48963</a></td>
-      <td>2026-12-05</td>
-      <td><a href="/security-news.html#cve-2026-48963-rule-based-authorization-read-permission-gives-unexpected-access">Rule-Based Authorization 'READ' permission gives unexpected access</a></td>
-    </tr>
-    <tr>
-      <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86312">CVE-2026-86312</a></td>
-      <td>2026-11-23</td>
-      <td><a href="/security-news.html#cve-2026-86312-ping-health-check-endpoint-could-trigger-unintended-functionality">Ping health-check endpoint could trigger unintended functionality</a></td>
-    </tr>
-    <tr>
-      <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-53672">CVE-2026-53672</a></td>
-      <td>2026-11-22</td>
-      <td><a href="/security-news.html#cve-2026-53672-zookeeper-endpoint-authorization-bypass-discloses-securityjson">Zookeeper endpoint authorization bypass discloses security.json</a></td>
-    </tr>
-    <tr>
-      <td></td>
-      <td>2026-05-19</td>
-      <td><a href="/security-news.html#jwt-authentication-blockunknown-default-allows-unauthenticated-access-contrary-to-documentation">JWT Authentication: blockUnknown default allows unauthenticated access contrary to documentation</a></td>
-    </tr>
-    <tr>
-      <td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-22022">CVE-2026-22022</a></td>
-      <td>2026-01-20</td>
-      <td><a href="/security-news.html#cve-2026-22022-unauthorized-bypass-of-certain-predefined-permission-rules-in-the-rulebasedauthorizationplugin">Unauthorized bypass of certain "predefined permission" rules in the RuleBasedAuthorizationPlugin</a></td>
-    </tr>
-  </table>
-  <p><a href="/security-news.html">See full security news history →</a></p>
-
   <h2 id="more-information">More Information <a class="headerlink" href="#more-information" title="Permanent link">¶</a></h2>
   <ul>
-    <li><a href="/security-news.html">Full security news history</a> — all past CVE advisories</li>
+    <li><a href="https://security.apache.org/projects/solr/">Solr CVEs on security.apache.org</a> — the authoritative list of Solr CVEs</li>
+    <li><a href="/security-news.html">Security news</a> — earlier CVE advisories and non-CVE advisories</li>
     <li><a href="/security-dependency-cves.html">Dependency CVE status and VEX download</a> — non-exploitable CVEs in dependencies</li>
     <li><a href="/security-reporting.html">Vulnerability reporting procedure</a> — submission rules, workflow, and PMC email templates</li>
     <li><a href="https://www.apache.org/security/">ASF security resources</a> — Apache-wide security guidance</li>

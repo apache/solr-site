@@ -145,8 +145,20 @@
   <div class="row">
 <div class="small-12 columns">
   <h1 id="solr-security-news">Solr<sup>™</sup> Security News<a class="headerlink" href="#solr-security-news" title="Permanent link">¶</a></h1>
-  <p>Full history of Apache Solr security advisories. Subscribe to the <a href="/feeds/solr/security.atom.xml">security ATOM feed</a> to be notified of new advisories.</p>
+  <p>Apache Solr security advisories. <b>CVEs published after 2026-12-18 are listed only on
+  <a href="https://security.apache.org/projects/solr/">security.apache.org</a></b>;
+  this page keeps earlier CVE advisories and announces advisories that are not CVEs.
+  The <a href="/feeds/solr/security.atom.xml">security ATOM feed</a> follows this page only.</p>
 
+  <h2 id="solr-cves-are-now-listed-on-securityapacheorg">2026-12-18, Solr CVEs are now listed on security.apache.org
+    <a class="headerlink" href="#solr-cves-are-now-listed-on-securityapacheorg" title="Permanent link">¶</a>
+  </h2>
+  <p><strong>Description</strong></p>
+<p>Solr CVE advisories are no longer posted on this website. The authoritative list of Solr CVEs is the
+ASF's <a href="https://security.apache.org/projects/solr/">Solr vulnerabilities page</a>, generated from the CVE records.</p>
+<p>This page and its ATOM feed keep all earlier CVE advisories, and will announce any future security
+advisory that is not a CVE.</p>
+  <hr/>
   <h2 id="cve-2026-48963-rule-based-authorization-read-permission-gives-unexpected-access">2026-12-05, CVE-2026-48963: Rule-Based Authorization 'READ' permission gives unexpected access
     <a class="headerlink" href="#cve-2026-48963-rule-based-authorization-read-permission-gives-unexpected-access" title="Permanent link">¶</a>
   </h2>
@@ -677,40 +689,10 @@ Apache Solr would like to thank LaiHan of Nsfocus security team for reporting th
 <p><strong>References:</strong><br>
 Jira issue <a href="https://issues.apache.org/jira/browse/SOLR-15826">SOLR-15826</a></p>
   <hr/>
-  <h2 id="apache-solr-affected-by-apache-log4j-cve-2021-44228">2021-12-10, Apache Solr affected by Apache Log4J CVE-2021-44228
-    <a class="headerlink" href="#apache-solr-affected-by-apache-log4j-cve-2021-44228" title="Permanent link">¶</a>
-  </h2>
-  <p><strong>Severity:</strong>
-Critical</p>
-<p><strong>Versions Affected:</strong>
-7.4.0 to 7.7.3, 8.0.0 to 8.11.0</p>
-<p><strong>Description:</strong>
-Apache Solr releases prior to 8.11.1 were using a bundled version of the Apache Log4J library vulnerable to RCE. For full impact and additional detail consult the Log4J security page.</p>
-<p>Apache Solr releases prior to 7.4 (i.e. Solr 5, Solr 6, and Solr 7 through 7.3) use Log4J 1.2.17 which may be vulnerable for installations using non-default logging configurations that include the JMS Appender, see <a href="https://github.com/apache/logging-log4j2/pull/608#issuecomment-990494126">https://github.com/apache/logging-log4j2/pull/608#issuecomment-990494126</a> for discussion.</p>
-<p>Solr's Prometheus Exporter uses Log4J as well but it does not log user input or data, so we don't see a risk there.</p>
-<p>Solr is <em>not</em> vulnerable to the followup <strong>CVE-2021-45046</strong> and <strong>CVE-2021-45105</strong>.  A listing of these and other CVEs with some justifications are listed in Solr's wiki: <a href="https://cwiki.apache.org/confluence/display/SOLR/SolrSecurity#SolrSecurity-SolrandVulnerabilityScanningTools">https://cwiki.apache.org/confluence/display/SOLR/SolrSecurity#SolrSecurity-SolrandVulnerabilityScanningTools</a></p>
-<p><strong>Mitigation:</strong>
-Any of the following are enough to prevent this vulnerability for Solr servers:</p>
-<ul>
-<li>Upgrade to <code>Solr 8.11.1</code> or greater (when available), which will include an updated version (<code>&gt;= 2.16.0</code>) of the Log4J dependency.</li>
-<li>If you are using Solr's official docker image, it has already been mitigated in all versions listed as supported on Docker Hub: <a href="https://hub.docker.com/_/solr">https://hub.docker.com/_/solr</a>.  You may need to re-pull the image.</li>
-<li>Manually update the version of Log4J on your runtime classpath and restart your Solr application.</li>
-<li>(Linux/MacOS) Edit your <code>solr.in.sh</code> file to include:
-  <code>SOLR_OPTS="$SOLR_OPTS -Dlog4j2.formatMsgNoLookups=true"</code></li>
-<li>(Windows) Edit your <code>solr.in.cmd</code> file to include:
-  <code>set SOLR_OPTS=%SOLR_OPTS% -Dlog4j2.formatMsgNoLookups=true</code></li>
-<li>Follow any of the other mitgations listed at <a href="https://logging.apache.org/log4j/2.x/security.html">https://logging.apache.org/log4j/2.x/security.html</a></li>
-</ul>
-<p>The Log4J security page refers to setting <code>log4j2.formatMsgNoLookups=true</code> as a "discredited" mitigation.  In reality, it depends.
-We've looked at the root cause and audited the code paths that lead to the vulnerability, and we feel confident in this mitigation being sufficient for Solr.
-See <a href="https://lists.apache.org/thread/kgh63sncrsm2bls884pg87mnt8vqztmz">https://lists.apache.org/thread/kgh63sncrsm2bls884pg87mnt8vqztmz</a> for discussion.</p>
-<p><strong>References:</strong>
-<a href="https://logging.apache.org/log4j/2.x/security.html">https://logging.apache.org/log4j/2.x/security.html</a></p>
-  <hr/>
 
   <div class="pagination">
     <span class="pagination-info">
-      Page 1 of 2
+      Page 1 of 3
     </span>
       <a href="/security-news2.html">Older →</a>
   </div>
