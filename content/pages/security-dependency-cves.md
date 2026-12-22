@@ -32,8 +32,27 @@ CVEs marked `not_affected` are then dropped from the results, while those marked
 (Solr's VEX is authored by the Apache Solr project, so `--vex-author '.*'` is required — by default
 Docker Scout only trusts VEX statements authored by `*@docker.com`.)
 
-
-
 We encourage feedback on VEX and tool support — join the discussion at
-[security-discuss@community.apache.org](mailto:security-discuss@community.apache.org)
-or contact [security@apache.org](mailto:security@apache.org).
+[security-discuss@community.apache.org](mailto:security-discuss@community.apache.org).
+
+## If a Scanner Flags a Dependency CVE
+
+Every CVE detected by a scanner is by definition already public knowledge, so it is not a
+vulnerability report. Before raising one:
+
+1. Check the table below to see if the CVE has already been assessed as not exploitable in Solr.
+2. Search the [Solr users mailing list archive](https://lists.apache.org/list.html?users@solr.apache.org)
+   to see if the CVE has been discussed.
+3. If nothing is found, [subscribe to the users list](https://solr.apache.org/community.html#mailing-lists-chat)
+   and ask there.
+
+Dos and don'ts:
+
+* **DO** discuss dependency upgrade needs on the users mailing list
+* **DO** search Jira for the CVE number before opening a new issue — reports about already-known issues
+  are a serious drag on volunteer time
+* **DO** open a focused Jira issue with a PR to upgrade a *single specific* dependency — an issue that covers
+  several dependencies is likely to be closed
+* **DO** look into automating CVE triage with VEX and share your experience
+* **DO NOT** email security@solr.apache.org with scanner reports — they will not be processed
+* **DO NOT** paste scan output into Jira or attach reports — link the CVE instead
